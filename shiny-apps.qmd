@@ -1,0 +1,50 @@
+---
+title: "Essay on Shiny Apps"
+author: "Juan De La Cruz"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+# Prompt: What is Shiny?
+
+Shiny is an R package that allows us to build **interactive web applications** directly from R. Instead of creating static charts or reports, Shiny lets users interact with data through sliders, dropdown menus, text inputs, and other controls. When a user changes an input, Shiny automatically updates the output — such as a plot, table, or summary — without needing to rerun code manually. This makes Shiny a powerful tool for turning analytical work into dynamic, user‑friendly applications that anyone on a team can explore.
+
+# Prompt: How does a Shiny app work?
+
+A Shiny app has two main components: the **UI** (user interface) and the **server**. The UI defines what the user sees — inputs, outputs, layout, and styling. The server contains the R code that performs calculations, processes inputs, and generates outputs.
+
+Shiny uses **reactive programming**, meaning that outputs automatically update whenever their underlying inputs change. This creates a smooth, responsive experience without requiring the user to refresh the page or rerun code. The UI and server communicate continuously, allowing the app to behave like a live dashboard.
+
+# Prompt: Provide a simple example of a Shiny app
+
+```{r}
+library(shiny)
+
+ui <- fluidPage(
+  titlePanel("Simple Shiny Example"),
+  sidebarLayout(
+    sidebarPanel(
+      sliderInput("num", "Choose a number:", min = 1, max = 100, value = 50)
+    ),
+    mainPanel(
+      textOutput("result")
+    )
+  )
+)
+
+server <- function(input, output) {
+  output$result <- renderText({
+    paste("You selected:", input$num)
+  })
+}
+
+shinyApp(ui = ui, server = server)
+```
+
+This example demonstrates the core idea of Shiny: the user selects a number, and the output updates instantly. Even though it is simple, it shows how Shiny connects user inputs to reactive outputs.
+
+# Prompt: Why is Shiny useful in a business or analytics context?
+
+Shiny is valuable because it transforms analytical work into **interactive tools** that non‑technical coworkers can use. Instead of sending static reports, analysts can build apps where users explore scenarios, filter data, and test assumptions on their own. This improves communication, speeds up decision‑making, and makes data insights more accessible across teams such as marketing, operations, finance, and product. Shiny also supports rapid prototyping, allowing analysts to build and share interactive dashboards without needing a full web‑development team.

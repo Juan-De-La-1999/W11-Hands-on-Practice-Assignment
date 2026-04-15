@@ -1,0 +1,110 @@
+---
+title: "Essay on Shinylive"
+author: "Juan De La Cruz"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+# Prompt: What is Shinylive?
+
+Shinylive is a framework that allows Shiny applications to run **directly in the web browser** without requiring an R server. It uses WebAssembly to run R code inside the browser, meaning the entire app — UI, logic, and computation — is delivered as static files. Because of this, Shinylive apps can be hosted on platforms like **GitHub Pages**, **Quarto Pub**, or any static hosting service.
+
+This makes Shinylive ideal for sharing lightweight demos, teaching materials, and interactive examples without needing to manage servers or backend infrastructure.
+
+# Prompt: How does Shinylive differ from traditional Shiny apps?
+
+Traditional Shiny apps use a **server–client model**:
+
+-   The browser sends input to the server
+
+-   The server runs R code
+
+-   The server sends updated results back to the browser
+
+This requires hosting an R server and managing performance, scaling, and security.
+
+Shinylive works differently:
+
+-   The R code runs **inside the user’s browser**
+
+-   No server is required
+
+-   The app is made of static files
+
+-   Each user’s device handles the computation
+
+This makes deployment much simpler, but also shifts performance to the user’s machine.
+
+# Prompt: What are the pros & cons of Shinylive compared to Shiny?
+
+### **Pros of Shinylive**
+
+-   No R server required
+
+-   Can be hosted on free static hosting platforms
+
+-   Easy to share with a simple URL
+
+-   Fast for small to medium apps
+
+-   Great for teaching, demos, and documentation
+
+### **Cons of Shinylive**
+
+-   Performance depends on the user’s device
+
+-   Not ideal for large datasets
+
+-   Cannot securely connect to databases or APIs
+
+-   Limited for enterprise‑level applications
+
+-   Heavy computations may run slowly in the browser
+
+# Prompt: When would you choose Shiny vs Shinylive
+
+I would choose **traditional Shiny** when:
+
+-   The app needs to access secure databases
+
+-   The app uses large datasets
+
+-   The app requires heavy computation
+
+-   Multiple users need shared server‑side state
+
+I would choose **Shinylive** when:
+
+-   I want to publish an app on GitHub Pages or Quarto Pub
+
+-   I need a lightweight demo or teaching example
+
+-   I want zero server maintenance
+
+-   I want the app to run entirely in the browser'
+
+# Prompt: Provide an example of a simple Shinylive app
+
+Below is a minimal example of a Shiny app that could be deployed with Shinylive.
+
+```{R}
+library(shiny)
+
+ui <- fluidPage(
+  titlePanel("Shinylive Example"),
+  sliderInput("num", "Choose a number:", 1, 100, 50),
+  textOutput("result")
+)
+
+server <- function(input, output) {
+  output$result <- renderText({
+    paste("You selected:", input$num)
+  })
+}
+
+shinyApp(ui, server)
+```
+
+This example shows that Shinylive apps look almost identical to regular Shiny apps — the difference is in **how they are deployed**, not how they are written.

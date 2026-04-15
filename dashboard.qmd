@@ -1,0 +1,33 @@
+---
+title: "Dashboard"
+author: "Juan De La Cruz"
+format:
+  html:
+    toc: true
+---
+
+# Dashboard
+
+## Prompt: Create a dashboard using the data of your choice
+
+```{r}
+#| echo: false
+# Example placeholder code for a dashboard
+library(ggplot2)
+
+data("mtcars")
+
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point(color = "#2c3e50") +
+  labs(
+  title = "Fuel Efficiency vs. Weight",
+  x = "Weight (1000 lbs)",
+  y = "Miles per Gallon"
+  )
+```
+
+### Explanation
+
+This dashboard visualizes the relationship between vehicle weight and fuel efficiency. Each point represents a car, with the x‑axis showing the car’s weight and the y‑axis showing its miles per gallon (MPG). The downward trend suggests that heavier cars tend to have lower fuel efficiency.
+
+Even though this is a simple example, it illustrates how dashboards can help decision‑makers quickly see patterns in data. In a marketing or e‑commerce context, similar dashboards could show relationships between ad spend and conversions, page load time and bounce rate, or product price and sales volume.
